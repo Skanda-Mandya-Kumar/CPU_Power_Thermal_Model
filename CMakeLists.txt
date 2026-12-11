@@ -6,3 +6,6 @@ add_executable(simulator cpp/main.cpp)
 add_executable(model_test cpp/test.cpp)
 enable_testing()
 add_test(NAME model COMMAND model_test)
+
+add_executable(validation_test cpp/validation_test.cpp)
+add_test(NAME validation COMMAND validation_test)
