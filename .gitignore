@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+telemetry.csv
+model.csv
+model.svg
