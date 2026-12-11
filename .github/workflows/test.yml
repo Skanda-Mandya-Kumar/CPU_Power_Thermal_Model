@@ -1,0 +1,12 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: python3 -m unittest discover -s python -v
+      - run: python3 python/simulate.py > /tmp/model.csv && python3 python/visualize.py /tmp/model.csv > /tmp/model.svg
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: iverilog -g2012 -s tb -o /tmp/tb rtl/thermal_guard.sv rtl/tb_thermal.sv && vvp /tmp/tb
